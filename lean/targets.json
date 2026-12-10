@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094639-BC97-oeis-a335901-self-referential-doubling-first-occurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a$ be the self-referential doubling sequence A335901, whose positive-index terms are given by $a(1)=1$ and\n$$\na(n)=2a\\left(\\left\\lfloor\\frac{n-1}{a(n-1)}\\right\\rfloor\\right)\n\\qquad(n\\ge2).\n$$\nUse $a(0)=1$ to define the recurrence on all natural-number indices. Write $T$ for A117261 with\n$$\nT(0)=1,\\qquad T(r+1)=2^rT(r)+1\\quad(r\\ge0).\n$$\n\nThe conjecture asserts that for every integer $r\\ge0$, the first positive index $k$ for which $a(k)=2^r$ is $T(r)$. Equivalently,\n$$\na(T(r))=2^r,\\qquad\n\\forall k\\ge1,\\quad a(k)=2^r\\ \\Longrightarrow\\ T(r)\\le k.\n$$",
+          "title": "Alkan’s first-occurrence conjecture for powers of two in OEIS A335901",
+          "value": "The conjecture identifies the first index at which each power of two appears in A335901 through the recurrence for A117261."
+        },
+        "zh": {
+          "statement": "设 $a$ 为 OEIS A335901 中的自指倍增数列，其正下标项由 $a(1)=1$ 和下式给出。\n$$\na(n)=2a\\left(\\left\\lfloor\\frac{n-1}{a(n-1)}\\right\\rfloor\\right)\n\\qquad(n\\ge2).\n$$\n约定 $a(0)=1$，使递推在所有自然数下标上有定义。记 $T$ 为 OEIS A117261，满足\n$$\nT(0)=1,\\qquad T(r+1)=2^rT(r)+1\\quad(r\\ge0).\n$$\n\n猜想断言，对任意整数 $r\\ge0$，满足 $a(k)=2^r$ 的最小正下标 $k$ 恰为 $T(r)$。也就是说，\n$$\na(T(r))=2^r,\\qquad\n\\forall k\\ge1,\\quad a(k)=2^r\\ \\Longrightarrow\\ T(r)\\le k.\n$$",
+          "title": "Alkan 关于 OEIS A335901 中二的幂首次出现位置的猜想",
+          "value": "该猜想用 A117261 的递推式刻画二的每个非负整数幂在 A335901 中的首次出现位置。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Altug Alkan"
+        ],
+        "locator": "OEIS A335901, COMMENTS (%C), “Least k such that a(k) = 2^n are 1, 2, 5, 21, 169, 2705, ... (Conjecture: This sequence is A117261).” The sequence is defined in NAME (%N), with positive indexing in OFFSET (%O).",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry credits Altug Alkan, following a suggestion from Andrew R. Booker. The Comments record the conjecture. TrureTuring proves both attainment and minimality for every natural exponent in the cited Lean declaration.",
+        "revision": "f88a02cee5b1bace20cf877a145fba79944f8ed2",
+        "sha256": "fe0a0c21ff16f147130850f7697b155f46994aa1f84c185de07acb5123494bb6"
+      },
+      "state": "preparing",
+      "target_digest": "34e5550ccc47ef5f2c5a058ef9c37f3cbf4974f3ba83187b176553741b113282"
+    }
+  }
 }
