@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a$ be the self-referential doubling sequence A335901, whose positive-index terms are given by $a(1)=1$ and\n$$\na(n)=2a\\left(\\left\\lfloor\\frac{n-1}{a(n-1)}\\right\\rfloor\\right)\n\\qquad(n\\ge2).\n$$\nUse $a(0)=1$ to define the recurrence on all natural-number indices.",
+      "id": "a335901-recurrence",
+      "lean_fragment": "def a335901Term : ℕ → ℕ\n  | 0 => 1\n  | 1 => 1\n  | n + 2 => 2 * a335901Term ((n + 1) / a335901Term (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $T$ for A117261 with\n$$\nT(0)=1,\\qquad T(r+1)=2^rT(r)+1\\quad(r\\ge0).\n$$",
+      "id": "a117261-recurrence",
+      "lean_fragment": "def a117261Term : ℕ → ℕ\n  | 0 => 1\n  | r + 1 => 2 ^ r * a117261Term r + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every integer $r\\ge0$, the first positive index $k$ for which $a(k)=2^r$ is $T(r)$. Equivalently,\n$$\na(T(r))=2^r,\\qquad",
+      "id": "first-occurrence-attainment",
+      "lean_fragment": "  ∀ r : ℕ,\n    a335901Term (a117261Term r) = 2 ^ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\forall k\\ge1,\\quad a(k)=2^r\\ \\Longrightarrow\\ T(r)\\le k.",
+      "id": "first-occurrence-minimality",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → a335901Term k = 2 ^ r → a117261Term r ≤ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f88a02cee5b1bace20cf877a145fba79944f8ed2",
+  "reading": {
+    "en": {
+      "contribution": "The formalization fixes the two natural-number sequences and states both attainment at the predicted index and the lower bound on every positive index carrying the same power.",
+      "credit": "OEIS A335901 credits Altug Alkan, following a suggestion from Andrew R. Booker. Its comments record the conjecture. The later TrureTuring theorem alkan_a335901 supplies the formal proof of both clauses.",
+      "motivation": "A335901 refers back to an earlier term whose index depends on the preceding value. The conjecture gives an explicit recurrence for the first index of each power of two.",
+      "statement": "Let $a$ be the self-referential doubling sequence A335901, whose positive-index terms are given by $a(1)=1$ and\n$$\na(n)=2a\\left(\\left\\lfloor\\frac{n-1}{a(n-1)}\\right\\rfloor\\right)\n\\qquad(n\\ge2).\n$$\nUse $a(0)=1$ to define the recurrence on all natural-number indices. Write $T$ for A117261 with\n$$\nT(0)=1,\\qquad T(r+1)=2^rT(r)+1\\quad(r\\ge0).\n$$\n\nThe conjecture asserts that for every integer $r\\ge0$, the first positive index $k$ for which $a(k)=2^r$ is $T(r)$. Equivalently,\n$$\na(T(r))=2^r,\\qquad\n\\forall k\\ge1,\\quad a(k)=2^r\\ \\Longrightarrow\\ T(r)\\le k.\n$$",
+      "title": "Alkan’s first-occurrence conjecture for powers of two in OEIS A335901"
+    },
+    "zh": {
+      "contribution": "形式化固定两个自然数数列，要求每个幂在指定位置确实取到，并要求所有取到同一幂的正下标都至少等于该位置。",
+      "credit": "OEIS A335901 条目署名 Altug Alkan 并注明 Andrew R. Booker 提供建议，猜想见评论栏。后续 TrureTuring 的 alkan_a335901 给出两项结论的 Lean 证明。",
+      "motivation": "A335901 的每一递推项引用一个由前一项数值决定的较早下标。这个猜想给出二的每个非负整数幂首次出现位置的明确递推式。",
+      "statement": "设 $a$ 为 OEIS A335901 中的自指倍增数列，其正下标项由 $a(1)=1$ 和下式给出。\n$$\na(n)=2a\\left(\\left\\lfloor\\frac{n-1}{a(n-1)}\\right\\rfloor\\right)\n\\qquad(n\\ge2).\n$$\n约定 $a(0)=1$，使递推在所有自然数下标上有定义。记 $T$ 为 OEIS A117261，满足\n$$\nT(0)=1,\\qquad T(r+1)=2^rT(r)+1\\quad(r\\ge0).\n$$\n\n猜想断言，对任意整数 $r\\ge0$，满足 $a(k)=2^r$ 的最小正下标 $k$ 恰为 $T(r)$。也就是说，\n$$\na(T(r))=2^r,\\qquad\n\\forall k\\ge1,\\quad a(k)=2^r\\ \\Longrightarrow\\ T(r)\\le k.\n$$",
+      "title": "Alkan 关于 OEIS A335901 中二的幂首次出现位置的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094639-BC97-oeis-a335901-self-referential-doubling-first-occurrence",
+  "review_scope": {
+    "boundary_cases": "The auxiliary a(0) is available in the total definition, and the test at k=0 is excluded by the source offset. At r=0 the asserted hit is a(1)=1.",
+    "correspondence": {
+      "conclusion": "For each r, A335901 has value 2^r at T(r), and every positive index with that value is at least T(r).",
+      "correspondence": "The bilingual text and frozen Lean agree on the two base values, the floored quotient, the comparison recurrence and the conjunction of attainment and minimality.",
+      "definitions": "The A335901 definition uses natural division for the floor and a(0)=1 as an auxiliary value. The comparison definition is the A117261 recurrence recorded in the fixed dossier.",
+      "hypotheses": "Sequence values and indices are natural numbers. The exponent r ranges over all of ℕ, and the testing index k is subject to 1 ≤ k and the equality a(k)=2^r.",
+      "reviewer": "site-review-LHGU0sXnXFuuMsoVarZsCbVEfLd-xZ38Dj2H_EI1l3Y",
+      "scope": "The target covers the sole conjecture in A335901 COMMENTS. The neighbouring sequences under CROSSREFS are reference entries, and the two conjuncts express the same first-occurrence claim.",
+      "source_statement": "OEIS A335901 COMMENTS conjectures that the least indices carrying the successive powers of two form A117261. NAME and OFFSET specify the underlying positive-index recurrence."
+    },
+    "dependencies": "The source evidence is the archived A335901 entry and the A117261 recurrence recorded by the dossier. The frozen target imports Mathlib. The separately cited TrureTuring declaration proves the target.",
+    "domains": "Lean uses ℕ for both sequence domains and codomains and for the two quantified variables. The premise 1 ≤ k restricts the first-occurrence search to the native positive indexing of A335901.",
+    "nonvacuity": "The comparison sequence has positive values by its recurrence. The attainment conjunct requires an actual hit at its specified position for every r, including r=0.",
+    "preparer": "site-publication-f88a02cee5b1bace20cf877a145fba79944f8ed2",
+    "reviewer": "site-review-LHGU0sXnXFuuMsoVarZsCbVEfLd-xZ38Dj2H_EI1l3Y",
+    "source_sha256": "fe0a0c21ff16f147130850f7697b155f46994aa1f84c185de07acb5123494bb6",
+    "target_digest": "34e5550ccc47ef5f2c5a058ef9c37f3cbf4974f3ba83187b176553741b113282"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Altug Alkan"
+    ],
+    "locator": "OEIS A335901, COMMENTS (%C), “Least k such that a(k) = 2^n are 1, 2, 5, 21, 169, 2705, ... (Conjecture: This sequence is A117261).” The sequence is defined in NAME (%N), with positive indexing in OFFSET (%O).",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry credits Altug Alkan, following a suggestion from Andrew R. Booker. The Comments record the conjecture. TrureTuring proves both attainment and minimality for every natural exponent in the cited Lean declaration.",
+    "revision": "f88a02cee5b1bace20cf877a145fba79944f8ed2",
+    "sha256": "fe0a0c21ff16f147130850f7697b155f46994aa1f84c185de07acb5123494bb6"
+  },
+  "source_digest": "fe0a0c21ff16f147130850f7697b155f46994aa1f84c185de07acb5123494bb6",
+  "sources": {
+    "README.md": {
+      "sha256": "fe0a0c21ff16f147130850f7697b155f46994aa1f84c185de07acb5123494bb6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A335901 starts at index one. The value at zero totalizes the recursion. -/\ndef a335901Term : ℕ → ℕ\n  | 0 => 1\n  | 1 => 1\n  | n + 2 => 2 * a335901Term ((n + 1) / a335901Term (n + 1))\ntermination_by n => n\ndecreasing_by\n  · omega\n  · exact lt_of_le_of_lt (Nat.div_le_self _ _) (by omega)\n\ndef a117261Term : ℕ → ℕ\n  | 0 => 1\n  | r + 1 => 2 ^ r * a117261Term r + 1\n\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ,\n    a335901Term (a117261Term r) = 2 ^ r ∧\n      ∀ k : ℕ, 1 ≤ k → a335901Term k = 2 ^ r → a117261Term r ≤ k\n",
+    "state": "preparing",
+    "target_digest": "34e5550ccc47ef5f2c5a058ef9c37f3cbf4974f3ba83187b176553741b113282"
+  },
+  "target_id": "proposition"
+}
