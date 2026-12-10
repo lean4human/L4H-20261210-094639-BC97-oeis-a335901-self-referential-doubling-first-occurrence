@@ -43,7 +43,7 @@ portable_guides: false
 project_guide: ''
 publisher_workflow: Release
 release_plan: {}
-repository: "the-omega-institute/lean4human-prover-template"
+repository: "lean4human/L4H-20261210-094639-BC97-oeis-a335901-self-referential-doubling-first-occurrence"
 required_check: Check
 roadmap_actions_lock: false
 strict_host_adapters: {}
