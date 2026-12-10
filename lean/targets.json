@@ -24,6 +24,30 @@
           "value": "该猜想用 A117261 的递推式刻画二的每个非负整数幂在 A335901 中的首次出现位置。"
         }
       },
+      "review": {
+        "boundary_cases": "The auxiliary a(0) is available in the total definition, and the test at k=0 is excluded by the source offset. At r=0 the asserted hit is a(1)=1.",
+        "correspondence": {
+          "conclusion": "For each r, A335901 has value 2^r at T(r), and every positive index with that value is at least T(r).",
+          "correspondence": "The bilingual text and frozen Lean agree on the two base values, the floored quotient, the comparison recurrence and the conjunction of attainment and minimality.",
+          "definitions": "The A335901 definition uses natural division for the floor and a(0)=1 as an auxiliary value. The comparison definition is the A117261 recurrence recorded in the fixed dossier.",
+          "hypotheses": "Sequence values and indices are natural numbers. The exponent r ranges over all of ℕ, and the testing index k is subject to 1 ≤ k and the equality a(k)=2^r.",
+          "reviewer": "site-review-LHGU0sXnXFuuMsoVarZsCbVEfLd-xZ38Dj2H_EI1l3Y",
+          "scope": "The target covers the sole conjecture in A335901 COMMENTS. The neighbouring sequences under CROSSREFS are reference entries, and the two conjuncts express the same first-occurrence claim.",
+          "source_statement": "OEIS A335901 COMMENTS conjectures that the least indices carrying the successive powers of two form A117261. NAME and OFFSET specify the underlying positive-index recurrence."
+        },
+        "dependencies": "The source evidence is the archived A335901 entry and the A117261 recurrence recorded by the dossier. The frozen target imports Mathlib. The separately cited TrureTuring declaration proves the target.",
+        "domains": "Lean uses ℕ for both sequence domains and codomains and for the two quantified variables. The premise 1 ≤ k restricts the first-occurrence search to the native positive indexing of A335901.",
+        "evidence": {
+          "audit_sha256": "b8ea25e33e234db61d58713823eb5c3685b4c1b362eca87952ec6c61fda2068b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d9366e67e695c2b6ad86214f9066a98ed48db29f926c827d31c59ffd3487f783"
+        },
+        "nonvacuity": "The comparison sequence has positive values by its recurrence. The attainment conjunct requires an actual hit at its specified position for every r, including r=0.",
+        "preparer": "site-publication-f88a02cee5b1bace20cf877a145fba79944f8ed2",
+        "reviewer": "site-review-LHGU0sXnXFuuMsoVarZsCbVEfLd-xZ38Dj2H_EI1l3Y",
+        "source_sha256": "fe0a0c21ff16f147130850f7697b155f46994aa1f84c185de07acb5123494bb6",
+        "target_digest": "34e5550ccc47ef5f2c5a058ef9c37f3cbf4974f3ba83187b176553741b113282"
+      },
       "source": {
         "authors": [
           "Altug Alkan"
@@ -34,7 +58,7 @@
         "revision": "f88a02cee5b1bace20cf877a145fba79944f8ed2",
         "sha256": "fe0a0c21ff16f147130850f7697b155f46994aa1f84c185de07acb5123494bb6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "34e5550ccc47ef5f2c5a058ef9c37f3cbf4974f3ba83187b176553741b113282"
     }
   }
