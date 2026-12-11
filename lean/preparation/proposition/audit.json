@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=2 the quotient is 1, so a(2)=2. For larger indices, the inequality 1 ≤ a(j) ≤ j for earlier positive j keeps the quotient between 1 and n−1.",
+      "clause": "a335901-recurrence",
+      "conclusion": "Both definitions multiply by two the term indexed by the floor of the quotient of the preceding index and its sequence value.",
+      "definitions": "The expression n + 1 in the Lean branch is one less than the term index n + 2. Natural division by the positive preceding term gives the displayed floor.",
+      "dependencies": "OEIS A335901 NAME supplies the recurrence and OFFSET supplies the first index. The frozen definition uses the natural-number division and termination facts from Mathlib.",
+      "hypotheses": "The source gives a(1)=1 and indexes its sequence from one. Each recursive term is twice an earlier positive term, so the denominator remains positive.",
+      "nonvacuity": "The bounds hold at indices 1 and 2. For n≥3 the earlier bounds put q=floor((n−1)/a(n−1)) in 1..n−1, and a(n−1)≥2 gives 1≤2a(q)≤2q≤n−1.",
+      "quantifiers": "The source recurrence holds at every integer index n ≥ 2. The Lean branch n + 2 traverses exactly those indices.",
+      "scope_and_credit": "The entry credits Altug Alkan and acknowledges a suggestion from Andrew R. Booker. The auxiliary value a(0)=1 is a formalization convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "T(0)=1 aligns the first hit of 2^0. The next terms T(1)=2 and T(2)=5 align the following two listed positions.",
+      "clause": "a117261-recurrence",
+      "conclusion": "The two branches fix the whole comparison sequence with the same zero-based indexing used in the translated source statements.",
+      "definitions": "A117261 is used in the recurrence form preserved in the dossier, with initial term 1 and successor term 2^r times the previous term plus 1.",
+      "dependencies": "A335901 COMMENTS links A117261 as the comparison sequence, and the fixed dossier records its recurrence and initial value.",
+      "hypotheses": "The recurrence uses natural-number arguments and values. It requires only the already defined term T(r) at each step.",
+      "nonvacuity": "The initial value is positive and every successor value is at least one by the added unit, so every candidate T(r) is a positive index.",
+      "quantifiers": "The successor equation applies to every natural exponent index r, including zero, through the exact r + 1 successor pattern.",
+      "scope_and_credit": "A117261 supplies the comparison sequence. The assertion identifying it with first positions belongs to the conjecture recorded in the A335901 comments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r=0 the equation is a(T(0))=a(1)=1=2^0. Positivity of every T(r) follows from its base case and the added unit in the successor case.",
+      "clause": "first-occurrence-attainment",
+      "conclusion": "The equality exhibits an occurrence of the power 2^r at the index T(r), which is the existence component of a first-occurrence claim.",
+      "definitions": "The outer sequence application is A335901 evaluated at the A117261 term with index r. The right side is the exact power 2^r.",
+      "dependencies": "The clause depends on both frozen sequence definitions and the identification of the least-index sequence in A335901 COMMENTS.",
+      "hypotheses": "The target uses the two defined sequences directly and gives the attainment equality for each natural r without an extra premise.",
+      "nonvacuity": "The exponent family includes zero and all successors. The displayed equality makes a hit an obligation for every member of that family.",
+      "quantifiers": "Every nonnegative integer exponent is quantified by r : ℕ. The witness index T(r) is fixed by the comparison recurrence.",
+      "scope_and_credit": "The hit is one component of the conjecture in A335901 COMMENTS. The later fixed TrureTuring declaration supplies the Lean proof of that component.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero is excluded by 1 ≤ k. Equality is allowed at k=T(r), and at r=0 the minimum 1 agrees with the first source entry.",
+      "clause": "first-occurrence-minimality",
+      "conclusion": "Every positive hit index is at least T(r). Together with attainment at T(r), this says T(r) is the least positive hit index.",
+      "definitions": "The comparison T(r) ≤ k orders indices in ℕ. The second premise tests equality with the same power 2^r as in the attainment clause.",
+      "dependencies": "The clause uses the natural order, the two frozen sequence definitions and the exact least-index wording in A335901 COMMENTS.",
+      "hypotheses": "The implication requires both positive indexing and a hit of the prescribed power at k. The positive-index restriction agrees with the source OFFSET.",
+      "nonvacuity": "For each exponent the companion equality provides a hit at T(r). The recurrence for T ensures that this index satisfies the positivity premise.",
+      "quantifiers": "For every r : ℕ in the surrounding binder, the clause quantifies every natural index k subject to the premise 1 ≤ k.",
+      "scope_and_credit": "The lower bound for positive hit indices completes the original conjecture. The fixed TrureTuring theorem proves that direction with the same implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d9366e67e695c2b6ad86214f9066a98ed48db29f926c827d31c59ffd3487f783",
+  "repository": "lean4human/L4H-20261210-094639-BC97-oeis-a335901-self-referential-doubling-first-occurrence",
+  "reviewer_operation": "site-review-LHGU0sXnXFuuMsoVarZsCbVEfLd-xZ38Dj2H_EI1l3Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived A335901 entry gives one conjecture in COMMENTS, namely that the sequence of least positive indices carrying the successive powers of two is A117261. NAME and OFFSET supply the A335901 recurrence and its first index, and the fixed dossier states the recurrence of the linked A117261. The frozen manuscript and Lean have both definitions and preserve the two obligations of the first-occurrence claim for every natural exponent, attainment and the lower bound on every positive hit index. CROSSREFS lists related sequences and the entry has no further independent open question.",
+  "source_digest": "fe0a0c21ff16f147130850f7697b155f46994aa1f84c185de07acb5123494bb6",
+  "target_id": "proposition"
+}
